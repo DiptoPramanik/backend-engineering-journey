@@ -155,7 +155,8 @@ class Program
         Student student = new Student(); 
         student.SetName("Pramanik");
         student.SetAge(27);
-        Console.WriteLine("Name : {0},Age : {1}",student.GetName(),student.GetAge());
+        //student.ShowInfo();
+        Console.WriteLine("Name : {0},Age : {1}",student.GetName(),student.GetAge());//another way to print the output
        
     } 
 }
