@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("01-csharp-basics")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+db627cd25fb15de095598a65c94289ba2c8163ae")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aebfdf4e16d482efb31498b7ac400d5f615e1462")]
 [assembly: System.Reflection.AssemblyProductAttribute("01-csharp-basics")]
 [assembly: System.Reflection.AssemblyTitleAttribute("01-csharp-basics")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 class Program
 {
@@ -384,6 +385,27 @@ class Program
         }
         Console.WriteLine();
 
+
+        char [,] ch2D = new char[4,5];
+
+        for(int x=0;x<4;x++)
+        {
+            for(int y=0;y<5;y++)
+            {
+                ch2D[x,y] = 'a';
+            }
+        }
+
+        for(int x=0;x<4;x++)
+        {
+            for(int y=0;y<5;y++)
+            {
+                Console.Write(ch2D[x,y] + " ");
+            }
+            Console.WriteLine();
+        }
+        Console.WriteLine();
+
         // 2D string array
         string[,] strName =
         {
@@ -453,6 +475,13 @@ class Program
         // Dictionary<TKey, TValue> stores KEY-VALUE pairs (like a real dictionary: word → meaning)
         // Keys must be UNIQUE
 
+        Dictionary<string,int> dct = new Dictionary<string, int>();
+        dct["a"] = 1;
+        dct["b"] = 2;
+        dct["c"] = 3;
+
+        Console.WriteLine(dct["b"]);//2;
+
         Dictionary<int, string> students = new Dictionary<int, string>();
         students.Add(1, "Dipto");
         students.Add(2, "Rahim");
@@ -500,7 +529,18 @@ class Program
         {
             Console.WriteLine($"{kv.Key} : {kv.Value}");
         }
-
+        Dictionary<string,int> dt = new Dictionary<string, int>();
+        string[] k = {"one","two","three"};
+        int[] v = {1,2,3};
+        for(int i=0;i<3;i++)
+        {
+            dt.Add(k[i],v[i]);
+        }
+        dt.Remove(k[2]);
+        foreach(var res in dt)
+        {
+            Console.WriteLine($"{res.Key} : {res.Value}");
+        }
         // ========================
         // 18. FUNCTION CALL
         // ========================
