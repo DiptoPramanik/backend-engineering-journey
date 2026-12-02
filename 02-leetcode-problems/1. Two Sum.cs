@@ -21,6 +21,7 @@ public class Solution {
             {
                 return new int[] {dict[val],i};
             }
+            //handling duplicate key
             if(dict.ContainsKey(nums[i]))
             {
                 dict[nums[i]] = i;
