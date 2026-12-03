@@ -1,0 +1,15 @@
+E:\backend-engineering-journey\05-solid-principles\bin\Debug\net10.0\05-solid-principles.exe
+E:\backend-engineering-journey\05-solid-principles\bin\Debug\net10.0\05-solid-principles.deps.json
+E:\backend-engineering-journey\05-solid-principles\bin\Debug\net10.0\05-solid-principles.runtimeconfig.json
+E:\backend-engineering-journey\05-solid-principles\bin\Debug\net10.0\05-solid-principles.dll
+E:\backend-engineering-journey\05-solid-principles\bin\Debug\net10.0\05-solid-principles.pdb
+E:\backend-engineering-journey\05-solid-principles\obj\Debug\net10.0\05-solid-principles.GeneratedMSBuildEditorConfig.editorconfig
+E:\backend-engineering-journey\05-solid-principles\obj\Debug\net10.0\05-solid-principles.AssemblyInfoInputs.cache
+E:\backend-engineering-journey\05-solid-principles\obj\Debug\net10.0\05-solid-principles.AssemblyInfo.cs
+E:\backend-engineering-journey\05-solid-principles\obj\Debug\net10.0\05-solid-principles.csproj.CoreCompileInputs.cache
+E:\backend-engineering-journey\05-solid-principles\obj\Debug\net10.0\05-solid-principles.sourcelink.json
+E:\backend-engineering-journey\05-solid-principles\obj\Debug\net10.0\05-solid-principles.dll
+E:\backend-engineering-journey\05-solid-principles\obj\Debug\net10.0\refint\05-solid-principles.dll
+E:\backend-engineering-journey\05-solid-principles\obj\Debug\net10.0\05-solid-principles.pdb
+E:\backend-engineering-journey\05-solid-principles\obj\Debug\net10.0\05-solid-principles.genruntimeconfig.cache
+E:\backend-engineering-journey\05-solid-principles\obj\Debug\net10.0\ref\05-solid-principles.dll
