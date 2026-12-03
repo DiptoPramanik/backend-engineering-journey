@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("04-abstraction-and-interfaces")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+db627cd25fb15de095598a65c94289ba2c8163ae")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7b83456139e2f00297d0716423a9bfc41ece37a0")]
 [assembly: System.Reflection.AssemblyProductAttribute("04-abstraction-and-interfaces")]
 [assembly: System.Reflection.AssemblyTitleAttribute("04-abstraction-and-interfaces")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

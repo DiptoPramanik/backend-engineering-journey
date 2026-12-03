@@ -459,6 +459,14 @@ class Program
             Token = "734637488"
         };
 
+        // emailNotify.Send();
+        // emailNotify.Log();
+        // emailNotify.Save();
+
+        // smsNotify.Send();
+        // smsNotify.Log();
+        // smsNotify.Save();
+
         NotifyContext emailNotifyContext = new NotifyContext(emailNotify);
         NotifyContext smsNotifyContext = new NotifyContext(smsNotify);
         NotifyContext pushNotifyContext = new NotifyContext(pushNotify);
