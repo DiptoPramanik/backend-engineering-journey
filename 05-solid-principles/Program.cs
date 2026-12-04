@@ -296,3 +296,264 @@ class Program
     }
 }
 */
+
+
+using System;
+
+// ============================================================
+// SOLID PRINCIPLES + DRY
+// ============================================================
+//
+// DRY  = Don't Repeat Yourself
+// SRP  = Single Responsibility Principle
+// OCP  = Open/Closed Principle
+// DIP  = Dependency Inversion Principle
+//
+// This example demonstrates DRY, SRP, OCP and DIP.
+//
+// ============================================================
+
+
+// DIP + OCP:
+// INotification is an abstraction (interface).
+// Different notification classes implement this interface.
+// New notification types can be added without modifying
+// the existing NotificationContext class.
+
+public interface INotification
+{
+    public void Send();
+    public void Log();
+    public void Save();
+}
+
+
+// SRP:
+// EmailNotification is responsible for Email notification only.
+//
+// OCP:
+// It implements the INotification abstraction.
+// New notification types can be added without changing
+// existing notification processing logic.
+
+public class EmailNotification : INotification
+{
+    public void Send()
+    {
+        Console.WriteLine("Email Send");
+    }
+
+    public void Log()
+    {
+        Console.WriteLine("Email Log");
+    }
+
+    public void Save()
+    {
+        Console.WriteLine("Email Save");
+    }
+}
+
+
+// SRP:
+// SMSNotification is responsible for SMS notification only.
+//
+// OCP:
+// It provides its own implementation of INotification.
+
+public class SMSNotification : INotification
+{
+    public void Send()
+    {
+        Console.WriteLine("SMS Send");
+    }
+
+    public void Log()
+    {
+        Console.WriteLine("SMS Log");
+    }
+
+    public void Save()
+    {
+        Console.WriteLine("SMS Save");
+    }
+}
+
+
+// SRP:
+// whatsAppNotification is responsible for WhatsApp notification only.
+//
+// OCP:
+// It implements the same abstraction without modifying
+// NotificationContext.
+
+public class whatsAppNotification : INotification
+{
+    public void Send()
+    {
+        Console.WriteLine("WhatsApp Send");
+    }
+
+    public void Log()
+    {
+        Console.WriteLine("WhatsApp Log");
+    }
+
+    public void Save()
+    {
+        Console.WriteLine("WhatsApp Save");
+    }
+}
+
+
+// SRP:
+// PushAppNotification is responsible for Push notification only.
+//
+// OCP:
+// It can be used by NotificationContext through INotification.
+
+public class PushAppNotification : INotification
+{
+    public void Send()
+    {
+        Console.WriteLine("Push Send");
+    }
+
+    public void Log()
+    {
+        Console.WriteLine("Push Log");
+    }
+
+    public void Save()
+    {
+        Console.WriteLine("Push Save");
+    }
+}
+
+
+// DRY:
+// Instead of repeating Send(), Log(), and Save()
+// for every notification type in Main(),
+// we created a common NotificationContext class.
+//
+// SRP:
+// NotificationContext is responsible for processing notifications.
+//
+// DIP:
+// NotificationContext depends on the INotification abstraction,
+// not on concrete classes like EmailNotification or SMSNotification.
+//
+// Dependency Injection:
+// The INotification dependency is provided through the constructor.
+// This is called Constructor Injection.
+
+public class NotificationContext
+{
+    private INotification _notification;
+
+    public NotificationContext(INotification notification)
+    {
+        _notification = notification;
+    }
+
+    // DRY:
+    // Common notification processing logic is written only once.
+    //
+    // OCP:
+    // This method works with any class implementing INotification.
+    // No modification is needed when a new notification type is added.
+    //
+    // DIP:
+    // Method calls are made through the INotification abstraction.
+
+    public void Process()
+    {
+        _notification.Send();
+        _notification.Log();
+        _notification.Save();
+    }
+}
+
+
+class Program
+{
+    public static void Main()
+    {
+        // Without NotificationContext:
+        // We would need to call Send(), Log(), and Save()
+        // separately for every notification object.
+
+        // INotification emailNotification = new EmailNotification();
+        // emailNotification.Send();
+        // emailNotification.Log();
+        // emailNotification.Save();
+
+        // INotification smsNotification = new SMSNotification();
+        // smsNotification.Send();
+        // smsNotification.Log();
+        // smsNotification.Save();
+
+        // INotification WhatsAppNotification = new whatsAppNotification();
+        // WhatsAppNotification.Send();
+        // WhatsAppNotification.Log();
+        // WhatsAppNotification.Save();
+
+
+        // Solving the DRY violation using a class named "NotificationContext".
+
+        // Email Notification
+        NotificationContext notificationContext =
+            new NotificationContext(new EmailNotification());
+
+        notificationContext.Process();
+
+
+        // SMS Notification
+        notificationContext =
+            new NotificationContext(new SMSNotification());
+
+        notificationContext.Process();
+
+
+        // WhatsApp Notification
+        notificationContext =
+            new NotificationContext(new whatsAppNotification());
+
+        notificationContext.Process();
+
+
+        // Push Notification
+        notificationContext =
+            new NotificationContext(new PushAppNotification());
+
+        notificationContext.Process();
+
+    }
+}
+
+
+// ============================================================
+// SUMMARY: PRINCIPLES USED IN THIS EXAMPLE
+// ============================================================
+//
+// 1. DRY:
+//    Common Send(), Log(), and Save() processing logic
+//    is written once in NotificationContext.
+//
+// 2. SRP:
+//    Each notification class handles its own notification type.
+//    NotificationContext handles notification processing.
+//
+// 3. OCP:
+//    New notification classes can be added by implementing
+//    INotification without modifying NotificationContext.
+//
+// 4. DIP:
+//    NotificationContext depends on the INotification interface
+//    instead of depending on concrete notification classes.
+//
+// 5. DEPENDENCY INJECTION:
+//    Notification dependency is provided through the constructor.
+
+// ============================================================
+
