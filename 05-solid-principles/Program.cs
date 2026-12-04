@@ -297,7 +297,7 @@ class Program
 }
 */
 
-
+/*
 using System;
 
 // ============================================================
@@ -554,6 +554,436 @@ class Program
 //
 // 5. DEPENDENCY INJECTION:
 //    Notification dependency is provided through the constructor.
-
+//
 // ============================================================
 
+*/
+/*
+using System;
+
+
+public interface INotification
+{
+    public void Send();
+    public void Log();
+    public void Save();
+}
+
+// ============================================================
+//                  EMAIL NOTIFICATION
+// ============================================================
+//
+// EmailNotification implements the INotification interface.
+// It provides its own implementation of Send(), Log(), and Save().
+
+public class EmailNotification : INotification
+{
+    public void Send()
+    {
+        Console.WriteLine("Email Send");
+    }
+
+    public void Log()
+    {
+        Console.WriteLine("Email Log");
+    }
+
+    public void Save()
+    {
+        Console.WriteLine("Email Save");
+    }
+}
+
+// ============================================================
+//                  SMS NOTIFICATION
+// ============================================================
+//
+// SMSNotification also implements INotification.
+// It provides its own implementation of all three methods.
+
+public class SMSNotification : INotification
+{
+    public void Send()
+    {
+        Console.WriteLine("SMS Send");
+    }
+
+    public void Log()
+    {
+        Console.WriteLine("SMS Log");
+    }
+
+    public void Save()
+    {
+        Console.WriteLine("SMS Save");
+    }
+}
+
+// ============================================================
+//                WHATSAPP NOTIFICATION
+// ============================================================
+//
+// whatsAppNotification implements INotification.
+// It provides its own implementation of all three methods.
+
+public class whatsAppNotification : INotification
+{
+    public void Send()
+    {
+        Console.WriteLine("WhatsApp Send");
+    }
+
+    public void Log()
+    {
+        Console.WriteLine("WhatsApp Log");
+    }
+
+    public void Save()
+    {
+        Console.WriteLine("WhatsApp Save");
+    }
+}
+
+// ============================================================
+//                  PUSH APP NOTIFICATION
+// ============================================================
+//
+// PushAppNotification implements INotification.
+//
+// ISP (Interface Segregation Principle) Violation:
+//
+// Suppose PushAppNotification does not need the Save() functionality.
+// However, because INotification contains the Save() method,
+// this class is still forced to implement it.
+//
+// We provide an empty implementation of Save() just to satisfy
+// the interface contract.
+//
+// This violates ISP because a class should not be forced to
+// implement methods that it does not need.
+//
+// If we completely remove the Save() method from this class,
+// a compilation error will occur because INotification requires
+// every implementing class to define all its methods.
+
+public class PushAppNotification : INotification
+{
+    public void Send()
+    {
+        Console.WriteLine("Push Send");
+    }
+
+    public void Log()
+    {
+        Console.WriteLine("Push Log");
+    }
+
+    public void Save(){ } /// That violates the ISP 
+    // and also If the discard the Save() method then get compilation error
+}
+
+
+public class NotificationContext
+{
+    private INotification _notification;
+
+    public NotificationContext(INotification notification)
+    {
+        _notification = notification;
+    }
+
+
+    public void Process()
+    {
+        _notification.Send();
+        _notification.Log();
+        _notification.Save();
+    }
+}
+
+
+class Program
+{
+    public static void Main()
+    {
+
+        // INotification emailNotification = new EmailNotification();
+        // emailNotification.Send();
+        // emailNotification.Log();
+        // emailNotification.Save();
+
+        // INotification smsNotification = new SMSNotification();
+        // smsNotification.Send();
+        // smsNotification.Log();
+        // smsNotification.Save();
+
+        // INotification WhatsAppNotification = new whatsAppNotification();
+        // WhatsAppNotification.Send();
+        // WhatsAppNotification.Log();
+        // WhatsAppNotification.Save();
+
+
+
+        
+        NotificationContext notificationContext =
+            new NotificationContext(new EmailNotification());
+
+        notificationContext.Process();
+
+
+        
+        notificationContext =
+            new NotificationContext(new SMSNotification());
+
+        notificationContext.Process();
+
+
+        
+        notificationContext =
+            new NotificationContext(new whatsAppNotification());
+
+        notificationContext.Process();
+
+
+        
+        notificationContext =
+            new NotificationContext(new PushAppNotification());
+
+        notificationContext.Process();
+
+    }
+}
+*/
+
+using System;
+
+// DRY (Don't Repeat Yourself)
+// Common notification processing logic is written once
+// inside NotificationContext and reused for different notification types.
+
+// ISP (Interface Segregation Principle)
+// Instead of creating one large interface containing all methods,
+// we divide it into smaller interfaces.
+// A class only implements the interfaces it actually needs.
+
+
+// public interface INotification
+// {
+//     public void Send();
+//     public void Log();
+//     public void Save();
+// }
+
+public interface ISend
+{
+    public void Send();
+}
+
+public interface ILog
+{
+    public void Log();
+}
+
+public interface ISave
+{
+    public void Save();
+}
+
+
+// SRP (Single Responsibility Principle)
+// EmailNotification is responsible for email notifications only.
+// It implements Send, Log, and Save functionalities for email.
+
+public class EmailNotification : ISend, ILog, ISave
+{
+    public void Send()
+    {
+        Console.WriteLine("Email Send");
+    }
+
+    public void Log()
+    {
+        Console.WriteLine("Email Log");
+    }
+
+    public void Save()
+    {
+        Console.WriteLine("Email Save");
+    }
+}
+
+
+// SRP (Single Responsibility Principle)
+// SMSNotification is responsible for SMS notifications only.
+
+public class SMSNotification : ISend, ILog, ISave
+{
+    public void Send()
+    {
+        Console.WriteLine("SMS Send");
+    }
+
+    public void Log()
+    {
+        Console.WriteLine("SMS Log");
+    }
+
+    public void Save()
+    {
+        Console.WriteLine("SMS Save");
+    }
+}
+
+
+// SRP (Single Responsibility Principle)
+// whatsAppNotification is responsible for WhatsApp notifications only.
+
+public class whatsAppNotification : ISend, ILog, ISave
+{
+    public void Send()
+    {
+        Console.WriteLine("WhatsApp Send");
+    }
+
+    public void Log()
+    {
+        Console.WriteLine("WhatsApp Log");
+    }
+
+    public void Save()
+    {
+        Console.WriteLine("WhatsApp Save");
+    }
+}
+
+
+// ISP (Interface Segregation Principle)
+// PushAppNotification only needs ISend and ILog.
+// It does not need ISave, so it is not forced to implement Save().
+// This avoids unnecessary method implementation.
+
+public class PushAppNotification : ISend, ILog
+{
+    public void Send()
+    {
+        Console.WriteLine("Push Send");
+    }
+
+    public void Log()
+    {
+        Console.WriteLine("Push Log");
+    }
+
+
+}
+
+
+// SRP (Single Responsibility Principle)
+// NotificationContext is responsible for coordinating
+// the notification processing operation.
+//
+// DIP (Dependency Inversion Principle)
+// NotificationContext depends on abstractions (ISend, ILog, ISave)
+// instead of depending directly on concrete notification classes.
+//
+// Constructor Dependency Injection
+// Dependencies are provided through the constructor.
+//
+// OCP (Open/Closed Principle)
+// New notification types can be added by implementing the required
+// interfaces without modifying the existing NotificationContext.
+//
+// KISS (Keep It Simple, Stupid)
+// Separate interfaces and a simple Process() method
+// make the code easier to understand and maintain.
+
+public class NotificationContext
+{
+    private ISend _send {get; set; }
+    private ILog _log {get; set; }
+    private ISave _save {get; set; }
+
+    public NotificationContext(ISend send, ILog log, ISave save)
+    {
+        _send = send;
+        _log = log;
+        _save = save; 
+    }
+
+
+    public void Process()
+    {
+        // DRY: Common notification processing logic is written once.
+        // KISS: Simple and clear method execution.
+
+        _send.Send();
+        _log.Log();
+
+        // ISP: Save is optional.
+        // If the notification supports ISave, Save() will execute.
+        // Otherwise, the Save() operation will be skipped.
+
+        if(_save != null)
+        {
+            _save.Save();
+        }  
+    }
+}
+
+
+// OCP (Open/Closed Principle)
+// The same NotificationContext can process different notification types
+// without changing its existing Process() method.
+//
+// DIP (Dependency Inversion Principle)
+// Concrete notification objects are supplied from Main()
+// through constructor injection.
+//
+// DRY: The same Process() method is reused for all notification types.
+
+class Program
+{
+    public static void Main()
+    {
+        // Email notification
+        NotificationContext emailNotifyContext = new NotificationContext(
+
+            new EmailNotification(),
+            new EmailNotification(),
+            new EmailNotification()
+        );
+        emailNotifyContext.Process();
+
+
+        // SMS notification
+        NotificationContext smsNotifyContext = new NotificationContext(
+
+            new SMSNotification(),
+            new SMSNotification(),
+            new SMSNotification()
+        );
+        smsNotifyContext.Process();      
+
+        // WhatsApp notification
+        NotificationContext WhatsAppNotifyContext = new NotificationContext(
+
+            new whatsAppNotification(),
+            new whatsAppNotification(),
+            new whatsAppNotification()
+        );
+        WhatsAppNotifyContext.Process();
+
+        // Push notification
+        // PushAppNotification only supports ISend and ILog.
+        // Therefore, null is passed for the optional ISave dependency.
+
+         NotificationContext PushNotifyContext = new NotificationContext(
+
+            new PushAppNotification(),
+            new PushAppNotification(),
+            null
+        );
+        PushNotifyContext.Process();
+
+    }
+}
