@@ -1177,6 +1177,8 @@ class Program
 */
 /*
 // DIP - Dependency Inversion Principle
+// DIP reduces tight coupling between the Service and Repository layers.
+//It makes the application flexible, maintainable, and testable by allowing different Repository implementations without changing the business logic.
 using System;
 
 
@@ -1324,3 +1326,59 @@ class Program
     }
 }
 */
+
+//Liskov Substitution Principle
+//LSP states that objects of a child class should be replaceable with objects 
+// of their parent class without changing the correctness or expected behavior of the program.
+using System;
+
+
+public interface ICourse
+{
+    public double Access();
+}
+
+
+public class JIPCCourse : ICourse
+{
+    private string auth {get; set; }
+
+    public JIPCCourse (string auth)
+    {
+        this.auth = auth;
+    }
+
+    public void Access()
+    {
+        // Checking Authentication
+        Console.WriteLine("Accessing JIPC Course");
+        Console.WriteLine("Accessing JIPC Course");
+    }
+}
+
+public class BootCampCourse : ICourse
+{
+
+    public void Access()
+    {
+        // No need Checking Authentication
+        
+        Console.WriteLine("Accessing JIPC Course");
+    }
+}
+class Program
+{
+    public static void Main()
+    {
+        string auth = "ABC123";
+
+        ICourse jipc = new JIPCCourse(auth);
+
+        ICourse bootcamp = new BootCampCourse();
+
+        bootcamp.Access();
+
+        jipc.Access();
+    }
+}
+
