@@ -754,7 +754,7 @@ class Program
     }
 }
 */
-
+/*
 using System;
 
 // DRY (Don't Repeat Yourself)
@@ -987,3 +987,340 @@ class Program
 
     }
 }
+*/
+/*
+// D - Dependency Inversion 
+
+using System;
+
+public class Student
+{
+    public string Name {get; set; }
+    public string Email {get; set; }
+    public string Phone {get; set; }
+}
+
+public class StudentRepository
+{
+    public void AddStudent (Student student)
+    {
+        Console.WriteLine($"Student {student.Name} added.");
+    }
+}
+
+public class StudentService
+{
+    private StudentRepository _studentRepository;
+
+    public StudentService (StudentRepository studentRepository)
+    {
+        _studentRepository = studentRepository;
+    }
+
+    public void AddStudent (Student student)
+    {
+        _studentRepository.AddStudent(student);
+    }
+}
+
+class Program
+{
+    public static void Main()
+    {
+        StudentRepository studentRepository = new StudentRepository();
+        StudentService studentService = new StudentService(studentRepository);
+        Student student = new Student
+        {
+            Name = "Dipto",
+            Email = "dipto2002134@gmail.com",
+            Phone = "01772454194"
+        };
+        studentService.AddStudent(student);
+
+
+    }
+}
+*/
+/*
+//DIP
+
+
+using System;
+
+// ======================================================
+//                  STUDENT MODEL
+// ======================================================
+
+// The Student class stores information about a student.
+public class Student
+{
+    public string Name {get; set; }
+    public string Email {get; set; }
+    public string Phone {get; set; }
+}
+
+// ======================================================
+//              REPOSITORY ABSTRACTION
+// ======================================================
+
+// IStudentRepository is an interface.
+// It defines a contract that any implementing Repository
+// class must provide an AddStudent() method.
+//
+// DIP: We depend on an abstraction instead of a
+// specific Repository implementation.
+public interface IStudentRepository
+{
+    public void AddStudent (Student student);
+}
+
+// ======================================================
+//                  REPOSITORY LAYER
+// ======================================================
+
+// StudentRepository implements the IStudentRepository interface.
+// Its responsibility is to handle student data storage.
+//
+// In a real application, this class would contain database
+// operations such as INSERT, UPDATE, DELETE, and SELECT.
+// Here, we only display a message in the console.
+public class StudentRepository : IStudentRepository
+{
+    public void AddStudent (Student student)
+    {
+        Console.WriteLine($"Student {student.Name} added.");
+    }
+}
+
+// ======================================================
+//                SERVICE ABSTRACTION
+// ======================================================
+
+// IStudentService is an interface for the Service Layer.
+// It defines a contract that the StudentService class must follow.
+//
+// Other classes can also implement this interface
+// with different service implementations.
+public interface IStudentService
+{
+    public void AddStudent (Student student); 
+}
+
+// ======================================================
+//                    SERVICE LAYER
+// ======================================================
+
+// StudentService implements the IStudentService interface.
+// Its responsibility is to handle student-related business logic.
+public class StudentService : IStudentService
+{
+    // DIP:
+    // Instead of depending directly on StudentRepository,
+    // StudentService depends on the IStudentRepository abstraction.
+    //
+    // This reduces tight coupling between the two classes.
+    private IStudentRepository _studentRepository;
+
+    // Constructor Dependency Injection:
+    // The IStudentRepository dependency is provided through
+    // the constructor from outside the class.
+    public StudentService (IStudentRepository studentRepository)
+    {
+        // Store the injected Repository object in the private field.
+        _studentRepository = studentRepository;
+    }
+
+    // Service method for adding a student.
+    // Business validation or other business rules
+    // can be implemented here.
+    public void AddStudent (Student student)
+    {
+        // The Service Layer does not directly perform database operations.
+        // It delegates the data storage responsibility to the Repository.
+        _studentRepository.AddStudent(student);
+    }
+}
+
+// ======================================================
+//                      MAIN METHOD
+// ======================================================
+
+class Program
+{
+    public static void Main()
+    {
+        // Create an object of StudentRepository.
+        // Use the IStudentRepository interface as the reference type.
+        IStudentRepository studentRepository = new StudentRepository();
+
+        // Inject the Repository object into StudentService
+        // through Constructor Dependency Injection.
+        //
+        // IStudentService is used as the reference type
+        // instead of depending directly on StudentService.
+        IStudentService studentService = new StudentService(studentRepository);
+
+        // Create a Student object and assign values
+        // to its properties using an object initializer.
+        Student student = new Student
+        {
+            Name = "Dipto",
+            Email = "dipto2002134@gmail.com",
+            Phone = "01772454194"
+        };
+
+        // Call the AddStudent() method from the Service Layer.
+        // The Service delegates the request to the Repository.
+        studentService.AddStudent(student);
+    }
+}
+*/
+/*
+// DIP - Dependency Inversion Principle
+using System;
+
+
+public class Student
+{
+    public string Name {get; set; }
+    public string Email {get; set; }
+    public string Phone {get; set; }
+    public string Id {get; set; }
+}
+
+
+// Abstraction: Defines a common contract for all Student Repository implementations.
+// Any Repository class implementing this interface must provide these methods.
+//
+// DIP Benefit:
+// StudentService does not need to know which database or Repository implementation
+// will perform these operations.
+public interface IStudentRepository
+{
+    public void AddStudent (Student student);
+    public void UpdateStudent (Student student);
+    public void DeleteStudent (int id);
+}
+
+
+// Concrete Repository Implementation.
+// Responsible for handling student data operations.
+//
+// This class implements IStudentRepository.
+// In a real application, these methods could perform database operations.
+//
+// DIP Benefit:
+// We can create another Repository implementation (e.g., SqlStudentRepository
+// or MongoStudentRepository) without changing the StudentService class.
+public class StudentRepository : IStudentRepository
+{
+    public void AddStudent (Student student)
+    {
+        Console.WriteLine($"Student {student.Name} added.");
+    }
+
+    public void UpdateStudent (Student student)
+    {
+        Console.WriteLine($"Student {student.Name} updated.");
+    }
+
+    public void DeleteStudent (int id)
+    {
+        Console.WriteLine($"Student {id} deleted.");
+    }
+}
+
+
+// Service Abstraction.
+// Defines the operations that the Student Service must provide.
+//
+// This allows other classes to depend on IStudentService
+// instead of depending directly on the StudentService implementation.
+public interface IStudentService
+{
+    public void AddStudent (Student student); 
+    public void UpdateStudent (Student student);
+    public void DeleteStudent (int id);
+}
+
+
+// High-Level Module: Handles student-related business logic.
+//
+// DIP:
+// StudentService depends on the IStudentRepository abstraction,
+// not directly on the concrete StudentRepository class.
+//
+// Benefit:
+// This reduces tight coupling between the Service and Repository layers.
+public class StudentService : IStudentService
+{
+
+    // Dependency on an abstraction instead of a concrete class.
+    //
+    // Loose Coupling:
+    // StudentService does not depend on a specific Repository implementation.
+    // Any class implementing IStudentRepository can be injected here.
+    private IStudentRepository _studentRepository;
+
+    // Constructor Dependency Injection:
+    // The Repository dependency is provided from outside through the constructor.
+    //
+    // Benefit:
+    // We can easily replace StudentRepository with another implementation
+    // without modifying the internal logic of StudentService.
+    public StudentService (IStudentRepository studentRepository)
+    {
+        // Store the injected Repository dependency.
+        _studentRepository = studentRepository;
+    }
+
+    // Delegates the Add operation to the Repository.
+    // StudentService does not directly handle database operations.
+    public void AddStudent (Student student)
+    {
+        _studentRepository.AddStudent(student);
+    }
+
+    // Delegates the Update operation to the Repository.
+    public void UpdateStudent (Student student)
+    {
+        _studentRepository.UpdateStudent(student);
+    }
+
+    // Delegates the Delete operation to the Repository.
+    public void DeleteStudent (int id)
+    {
+         _studentRepository.DeleteStudent(id);
+    }
+}
+
+
+class Program
+{
+    public static void Main()
+    {
+
+        // Create a concrete Repository object.
+        // The interface is used as the reference type.
+        IStudentRepository studentRepository = new StudentRepository();
+
+        // Inject the Repository dependency into StudentService.
+        //
+        // Dependency Injection:
+        // The Service receives its dependency from outside
+        // instead of creating the Repository object internally.
+        IStudentService studentService = new StudentService(studentRepository);
+
+        // Create a Student object and assign its properties.
+        Student student = new Student
+        {
+            Name = "Dipto",
+            Email = "dipto2002134@gmail.com",
+            Phone = "01772454194"
+        };
+
+        // Call the AddStudent method through the Service abstraction.
+        studentService.AddStudent(student);
+    }
+}
+*/

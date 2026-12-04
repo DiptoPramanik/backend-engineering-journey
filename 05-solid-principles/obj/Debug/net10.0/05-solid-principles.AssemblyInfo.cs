@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("05-solid-principles")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8ff1574e174884c3f5f3b64d432f2600f9303620")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+67583f849a836efae25a98faedcad56b603eb329")]
 [assembly: System.Reflection.AssemblyProductAttribute("05-solid-principles")]
 [assembly: System.Reflection.AssemblyTitleAttribute("05-solid-principles")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
