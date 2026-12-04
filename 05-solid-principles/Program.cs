@@ -184,3 +184,115 @@ class Program
 }
 */
 
+/*
+using System;
+
+// SOLID PRINCIPLES
+// S - Single Responsibility Principle (SRP)
+//
+// Definition:
+// A class should have only one responsibility
+// and only one reason to change.
+//
+// Example:
+// Instead of handling student management, course enrollment,
+// payment, and notification in one class,
+// we separate each responsibility into different classes.
+
+// Responsible for Payment Management
+public class Payment
+{
+    public void PayTuition()
+    {
+        Console.WriteLine("Tuition Paid");
+    }
+}
+
+// Responsible for Email Notification
+public class Notification
+{
+    public void EmailNotification()
+    {
+        Console.WriteLine("Email Sent");
+    }
+}
+
+// Responsible for Course Enrollment
+public class Course
+{
+    public void EnrollCourse()
+    {
+        Console.WriteLine("Course Enrolled");
+    }
+}
+
+// Responsible for Student Management
+public class Student
+{
+    public void ShowInfo()
+    {
+        Console.WriteLine("Student Information");
+    }
+
+    public void AddStudent()
+    {
+        Console.WriteLine("Student Added");
+    }
+
+    /*
+    // These methods are commented out because
+    // they belong to different responsibilities.
+
+    public void EnrollCourse()
+    {
+        Console.WriteLine("Course Enrolled");
+    }
+
+    public void PayTuition()
+    {
+        Console.WriteLine("Tuition Paid");
+    }
+
+    public void EmailNotification()
+    {
+        Console.WriteLine("Email Sent");
+    }
+    */
+//}
+
+// Conclusion:
+// Each class has a separate responsibility.
+// Student       -> Student Management
+// Course        -> Course Enrollment
+// Payment       -> Payment Management
+// Notification  -> Email Notification
+//
+// Benefits of SRP:
+// 1. Improves code maintainability.
+// 2. Makes code easier to understand and test.
+// 3. Reduces the impact of changes.
+// 4. Promotes clean and organized code.
+/*
+class Program
+{
+    public static void Main()
+    {
+        // Create Student object
+        Student student = new Student();
+        student.ShowInfo();
+        student.AddStudent();
+
+        // Create Course object
+        Course course = new Course();
+        course.EnrollCourse();
+
+        // Create Payment object
+        Payment payment = new Payment();
+        payment.PayTuition();
+
+        // Create Notification object
+        Notification notification = new Notification();
+        notification.EmailNotification();
+    }
+}
+*/
