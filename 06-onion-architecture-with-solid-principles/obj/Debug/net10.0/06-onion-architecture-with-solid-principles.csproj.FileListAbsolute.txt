@@ -1,0 +1,15 @@
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\obj\Debug\net10.0\06-onion-architecture-with-solid-principles.GeneratedMSBuildEditorConfig.editorconfig
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\obj\Debug\net10.0\06-onion-architecture-with-solid-principles.AssemblyInfoInputs.cache
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\obj\Debug\net10.0\06-onion-architecture-with-solid-principles.AssemblyInfo.cs
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\obj\Debug\net10.0\06-onion-architecture-with-solid-principles.csproj.CoreCompileInputs.cache
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\obj\Debug\net10.0\06-onion-architecture-with-solid-principles.sourcelink.json
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\bin\Debug\net10.0\06-onion-architecture-with-solid-principles.exe
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\bin\Debug\net10.0\06-onion-architecture-with-solid-principles.deps.json
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\bin\Debug\net10.0\06-onion-architecture-with-solid-principles.runtimeconfig.json
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\bin\Debug\net10.0\06-onion-architecture-with-solid-principles.dll
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\bin\Debug\net10.0\06-onion-architecture-with-solid-principles.pdb
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\obj\Debug\net10.0\06-onion-architecture-with-solid-principles.dll
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\obj\Debug\net10.0\refint\06-onion-architecture-with-solid-principles.dll
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\obj\Debug\net10.0\06-onion-architecture-with-solid-principles.pdb
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\obj\Debug\net10.0\06-onion-architecture-with-solid-principles.genruntimeconfig.cache
+E:\backend-engineering-journey\06-onion-architecture-with-solid-principles\obj\Debug\net10.0\ref\06-onion-architecture-with-solid-principles.dll
