@@ -1,0 +1,15 @@
+E:\backend-engineering-journey\07-design-patterns\obj\Debug\net10.0\07-design-patterns.GeneratedMSBuildEditorConfig.editorconfig
+E:\backend-engineering-journey\07-design-patterns\obj\Debug\net10.0\07-design-patterns.AssemblyInfoInputs.cache
+E:\backend-engineering-journey\07-design-patterns\obj\Debug\net10.0\07-design-patterns.AssemblyInfo.cs
+E:\backend-engineering-journey\07-design-patterns\obj\Debug\net10.0\07-design-patterns.csproj.CoreCompileInputs.cache
+E:\backend-engineering-journey\07-design-patterns\obj\Debug\net10.0\07-design-patterns.sourcelink.json
+E:\backend-engineering-journey\07-design-patterns\bin\Debug\net10.0\07-design-patterns.exe
+E:\backend-engineering-journey\07-design-patterns\bin\Debug\net10.0\07-design-patterns.deps.json
+E:\backend-engineering-journey\07-design-patterns\bin\Debug\net10.0\07-design-patterns.runtimeconfig.json
+E:\backend-engineering-journey\07-design-patterns\bin\Debug\net10.0\07-design-patterns.dll
+E:\backend-engineering-journey\07-design-patterns\bin\Debug\net10.0\07-design-patterns.pdb
+E:\backend-engineering-journey\07-design-patterns\obj\Debug\net10.0\07-design-patterns.dll
+E:\backend-engineering-journey\07-design-patterns\obj\Debug\net10.0\refint\07-design-patterns.dll
+E:\backend-engineering-journey\07-design-patterns\obj\Debug\net10.0\07-design-patterns.pdb
+E:\backend-engineering-journey\07-design-patterns\obj\Debug\net10.0\07-design-patterns.genruntimeconfig.cache
+E:\backend-engineering-journey\07-design-patterns\obj\Debug\net10.0\ref\07-design-patterns.dll
