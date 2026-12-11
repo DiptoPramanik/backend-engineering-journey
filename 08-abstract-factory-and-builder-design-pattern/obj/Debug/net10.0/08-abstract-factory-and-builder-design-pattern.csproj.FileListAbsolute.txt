@@ -1,0 +1,15 @@
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\obj\Debug\net10.0\08-abstract-factory-and-builder-design-pattern.GeneratedMSBuildEditorConfig.editorconfig
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\obj\Debug\net10.0\08-abstract-factory-and-builder-design-pattern.AssemblyInfoInputs.cache
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\obj\Debug\net10.0\08-abstract-factory-and-builder-design-pattern.AssemblyInfo.cs
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\obj\Debug\net10.0\08-abstract-factory-and-builder-design-pattern.csproj.CoreCompileInputs.cache
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\obj\Debug\net10.0\08-abstract-factory-and-builder-design-pattern.sourcelink.json
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\bin\Debug\net10.0\08-abstract-factory-and-builder-design-pattern.exe
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\bin\Debug\net10.0\08-abstract-factory-and-builder-design-pattern.deps.json
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\bin\Debug\net10.0\08-abstract-factory-and-builder-design-pattern.runtimeconfig.json
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\bin\Debug\net10.0\08-abstract-factory-and-builder-design-pattern.dll
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\bin\Debug\net10.0\08-abstract-factory-and-builder-design-pattern.pdb
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\obj\Debug\net10.0\08-abstract-factory-and-builder-design-pattern.dll
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\obj\Debug\net10.0\refint\08-abstract-factory-and-builder-design-pattern.dll
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\obj\Debug\net10.0\08-abstract-factory-and-builder-design-pattern.pdb
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\obj\Debug\net10.0\08-abstract-factory-and-builder-design-pattern.genruntimeconfig.cache
+E:\backend-engineering-journey\08-abstract-factory-and-builder-design-pattern\obj\Debug\net10.0\ref\08-abstract-factory-and-builder-design-pattern.dll

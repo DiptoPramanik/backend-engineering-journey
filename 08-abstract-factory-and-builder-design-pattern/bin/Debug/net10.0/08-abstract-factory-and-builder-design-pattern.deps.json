@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "08-abstract-factory-and-builder-design-pattern/1.0.0": {
+        "runtime": {
+          "08-abstract-factory-and-builder-design-pattern.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "08-abstract-factory-and-builder-design-pattern/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
