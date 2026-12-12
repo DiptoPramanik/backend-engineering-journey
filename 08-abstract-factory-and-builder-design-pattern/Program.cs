@@ -185,7 +185,8 @@ class Program
     }
 }
 */
-
+/*
+//Abstract Factory method -> Implementation
 using System;
 using System.Collections.Generic;
 
@@ -591,5 +592,59 @@ class Program
         SMSContext.Process();
         pushContext.Process();
         WhatsappContext.Process();
+    }
+}
+*/
+
+//Builder -> Implementation
+
+
+using System;
+using System.Collections.Generic;
+
+public class HttpRequest
+{
+    public string Method;
+    public string Uri;
+    public IDictionary<string, string> Headers = new Dictionary<string, string>();
+    public string Body;
+
+    // Problem: Passing multiple arguments to a constructor can be confusing.
+    // We must remember the correct order of parameters when creating an object.
+    // Passing arguments in the wrong order may assign incorrect values.
+    public HttpRequest(string method, string uri, IDictionary<string, string> headers, string body)
+    {
+        Method = method;
+        Uri = uri;
+        Headers = headers;
+        Body = body;
+    }
+}
+
+class Program
+{
+    public static void Main()
+    {
+        HttpRequest request = new HttpRequest(
+            "GET",
+            "/getdata",
+            new Dictionary<string, string>
+            {
+                { "Accept", "application/json" },
+                { "Authorization", "Bearer token123" }
+            },
+            ""
+        );
+
+        Console.WriteLine("Method: " + request.Method);
+        Console.WriteLine("Uri: " + request.Uri);
+        Console.WriteLine("Body: " + request.Body);
+
+        Console.WriteLine("Request Headers:");
+
+        foreach (var header in request.Headers)
+        {
+            Console.WriteLine(header.Key + ": " + header.Value);
+        }
     }
 }
