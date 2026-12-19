@@ -595,7 +595,7 @@ class Program
     }
 }
 */
-
+/*
 //Builder -> Implementation
 
 
@@ -646,5 +646,113 @@ class Program
         {
             Console.WriteLine(header.Key + ": " + header.Value);
         }
+    }
+}
+*/
+
+// Builder -> Implementation
+
+using System;
+using System.Collections.Generic;
+
+// Product class: Represents the complex object that we want to create.
+public class HttpRequest
+{
+    // These fields store the basic properties of an HTTP request.
+    public string Method;
+    public string Uri;
+
+    // Dictionary stores HTTP headers as Key-Value pairs.
+    public IDictionary<string, string> Headers = new Dictionary<string, string>();
+
+    // Stores the request body.
+    public string Body;
+
+    // Sends the request information (here, we only display it).
+    public void Send()
+    {
+        Console.WriteLine("Sending request............");
+        Console.WriteLine("Method: " + Method);
+        Console.WriteLine("Uri: " + Uri);
+
+        // Display all headers using foreach.
+        foreach (var header in Headers)
+        {
+            // Key represents the header name, and Value represents its value.
+            Console.WriteLine(header.Key + ": " + header.Value);
+        }
+
+        Console.WriteLine("Body: " + Body);
+    }
+}
+
+// Builder class: Responsible for constructing the HttpRequest object step by step.
+public class HttpRequestBuilder
+{
+    // Creates an HttpRequest object that will be configured by the builder.
+    private HttpRequest request = new HttpRequest();
+
+    // Sets the HTTP method (GET, POST, PUT, DELETE, etc.).
+    public HttpRequestBuilder SetMethod(string method)
+    {
+        request.Method = method;
+
+        // Returns the current builder object to support method chaining.
+        return this;
+    }
+
+    // Sets the request URL.
+    public HttpRequestBuilder SetUri(string uri)
+    {
+        request.Uri = uri;
+
+        // Returns the current builder object to support method chaining.
+        return this;
+    }
+
+    // Adds a header to the HTTP request.
+    public HttpRequestBuilder AddHeader(string Key, string value)
+    {
+        request.Headers.Add(Key, value);
+
+        // Returns the current builder object to support method chaining.
+        return this;
+    }
+
+    // Sets the request body.
+    public HttpRequestBuilder SetBody(string body)
+    {
+        request.Body = body;
+
+        // Returns the current builder object to support method chaining.
+        return this;
+    }
+
+    // Finalizes the construction process and returns the HttpRequest object.
+    public HttpRequest Build()
+    {
+        return request;
+    }
+}
+
+// Client class: Uses the builder to create and configure an HttpRequest object.
+class Program
+{
+    public static void Main()
+    {
+        // Create a new builder object.
+        HttpRequestBuilder builder = new HttpRequestBuilder();
+
+        // Configure the HttpRequest object step by step.
+        builder.SetMethod("POST");
+        builder.SetUri("http://example.com");
+        builder.AddHeader("Content-Type", "application/json");
+        builder.SetBody("{\"key\":\"value\"}");
+
+        // Build() returns the fully configured HttpRequest object.
+        HttpRequest request = builder.Build();
+
+        // Use the constructed HttpRequest object.
+        request.Send();
     }
 }
