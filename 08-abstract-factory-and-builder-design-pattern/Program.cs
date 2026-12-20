@@ -757,7 +757,7 @@ class Program
     }
 }
 */
-
+/*
 // Builder -> Implementation (Method Chaining)
 
 using System;
@@ -856,5 +856,474 @@ class Program
 
         // Use the final constructed HttpRequest object.
         request.Send();
+    }
+}
+*/
+
+// Singleton Design Pattern + ISP + Abstract Factory Design Pattern
+// + Builder Design Pattern + Factory Method-style Creator
+
+
+using System;
+using System.Collections.Generic;
+
+
+// Singleton Design Pattern
+// Logger provides a single shared instance for the entire application.
+
+public interface ILogger {
+    public void Log(string message);
+}
+
+public class Logger : ILogger {
+
+    // Private constructor prevents creating Logger objects from outside this class.
+    private Logger() {}
+
+    // Static variable stores the single Logger instance.
+    private static Logger _instance = null;
+
+    // Lock object prevents multiple threads from creating instances simultaneously.
+    private static readonly object _lock = new object();
+
+    public static Logger GetInstance() {
+
+        // First check: Avoid unnecessary locking if an instance already exists.
+        if (_instance == null) {
+
+            // Only one thread can enter this critical section at a time.
+            lock (_lock) {
+
+                // Second check: Another thread might have created the instance
+                // while the current thread was waiting for the lock.
+                if (_instance == null) {
+
+                    // Creating the Logger instance only once.
+                    _instance = new Logger();
+                }
+            }
+        }
+
+        // Returning the existing Logger instance.
+        return _instance;
+    }
+
+    // Writes a log message to the console.
+    public void Log(string message) {
+        Console.WriteLine("This is from log - {0}",message);
+    }
+}
+
+
+// Interface Segregation Principle (ISP)
+// Separating notification responsibilities into smaller interfaces.
+// A class only implements the functionalities it actually needs.
+
+public interface ISend {
+    public void Send();
+}
+
+public interface ILog {
+    public void Log();
+}
+
+public interface ISave {
+    public void Save();
+}
+
+
+// EmailNotify implements all three notification responsibilities.
+public class EmailNotify : ISend, ILog, ISave {
+    public string Email { get; set; }
+
+    // Sends an email notification.
+    public void Send() {
+        Console.WriteLine("Sending email to " + Email);
+    }
+
+    // Uses the Singleton Logger instance to log email information.
+    public void Log() {
+        ILogger logger = Logger.GetInstance();
+        logger.Log("Logging email to " + Email);
+    }
+
+    // Saves email-related information.
+    public void Save() {
+        Console.WriteLine("Saving db to " + Email);
+    }
+}
+
+
+// SMS notification supports Send, Log, and Save operations.
+public class SMSNotify : ISend, ILog, ISave {
+    public string Phone { get; set; }
+
+    // Sends an SMS notification.
+    public void Send() {
+        Console.WriteLine("Sending SMS to " + Phone);
+    }
+
+    // Logs SMS notification information using the Singleton Logger.
+    public void Log() {
+        ILogger logger = Logger.GetInstance();
+        logger.Log("Logging SMS to " + Phone);
+    }
+
+    // Saves SMS-related information.
+    public void Save() {
+        Console.WriteLine("Saving db to " + Phone);
+    }
+}
+
+
+// Push notification does not support the Save operation.
+// It implements only the interfaces it needs (ISP).
+public class PushNotify : ISend, ILog {
+    public string Token { get; set; }
+
+    // Sends a push notification.
+    public void Send() {
+        Console.WriteLine("Sending Push to " + Token);
+    }
+
+    // Logs push notification information.
+    public void Log() {
+        ILogger logger = Logger.GetInstance();
+        logger.Log("Logging Push to " + Token);
+    }
+}
+
+
+// WhatsApp notification also supports only Send and Log operations.
+public class WhatsappNotify : ISend, ILog {
+    public string Phone { get; set; }
+
+    // Sends a WhatsApp notification.
+    public void Send() {
+        Console.WriteLine("Sending Whatsapp to " + Phone);
+    }
+
+    // Logs WhatsApp notification information.
+    public void Log() {
+        ILogger logger = Logger.GetInstance();
+        logger.Log("Logging Whatsapp to " + Phone);
+    }
+}
+
+
+// Notification Context
+// Holds the notification components and coordinates their execution.
+public class NotifyContext {
+
+    // Stores the notification sender.
+    public ISend send { get; set; }
+
+    // Stores the notification logger.
+    public ILog log { get; set; }
+
+    // Stores the optional notification saver.
+    public ISave save { get; set; }
+
+    // Constructor receives all required notification components.
+    public NotifyContext(ISend send, ILog log, ISave save) {
+        this.send = send;
+        this.log = log;
+        this.save = save;
+    }
+
+    // Executes the notification workflow.
+    public void Process() {
+
+        // First, send the notification.
+        send.Send();
+
+        // Then, log the notification information.
+        log.Log();
+
+        // Save the information only if a Save component is available.
+        // Push and WhatsApp notifications do not support this operation.
+        if(save != null) {
+            save.Save();
+        }
+    }
+}
+
+
+// Abstract Factory Design Pattern
+// Defines a common contract for creating a family of related notification objects.
+public interface INotificationFactory {
+
+    // Creates a notification sender.
+    ISend CreateSender();
+
+    // Creates a notification logger.
+    ILog CreateLogger();
+
+    // Creates a notification saver.
+    ISave CreateSaver();
+}
+
+
+// Concrete Factory: Creates Email-related notification components.
+public class EmailFactory : INotificationFactory {
+
+    // Creates and configures an Email sender object.
+    public ISend CreateSender() {
+        return new EmailNotify { Email = "test@test.com" };
+    }
+
+    // Creates and configures an Email logger object.
+    public ILog CreateLogger() {
+        return new EmailNotify { Email = "test@test.com" };
+    }
+
+    // Creates and configures an Email saver object.
+    public ISave CreateSaver() {
+        return new EmailNotify { Email = "test@test.com" };
+    }
+}
+
+
+// Concrete Factory: Creates SMS-related notification components.
+public class SMSFactory : INotificationFactory {
+
+    // Creates and configures an SMS sender object.
+    public ISend CreateSender() {
+        return new SMSNotify { Phone = "123456789" };
+    }
+
+    // Creates and configures an SMS logger object.
+    public ILog CreateLogger() {
+        return new SMSNotify { Phone = "123456789" };
+    }
+
+    // Creates and configures an SMS saver object.
+    public ISave CreateSaver() {
+        return new SMSNotify { Phone = "123456789" };
+    }
+}
+
+
+// Concrete Factory: Creates Push-related notification components.
+public class PushFactory : INotificationFactory {
+
+    // Creates and configures a Push sender object.
+    public ISend CreateSender() {
+        return new PushNotify { Token = "123456789" };
+    }
+
+    // Creates and configures a Push logger object.
+    public ILog CreateLogger() {
+        return new PushNotify { Token = "123456789" };
+    }
+
+    // Push notification does not support saving.
+    // Returning null indicates that no saver component is available.
+    public ISave CreateSaver() {
+        return null; // Not supported
+    }
+}
+
+
+// Concrete Factory: Creates WhatsApp-related notification components.
+public class WhatsappFactory : INotificationFactory {
+
+    // Creates and configures a WhatsApp sender object.
+    public ISend CreateSender() {
+        return new WhatsappNotify { Phone = "123456789" };
+    }
+
+    // Creates and configures a WhatsApp logger object.
+    public ILog CreateLogger() {
+        return new WhatsappNotify { Phone = "123456789" };
+    }
+
+    // WhatsApp notification does not support saving.
+    public ISave CreateSaver() {
+        return null;
+    }
+}
+
+
+// Builder Design Pattern
+// Defines the steps required to construct a NotifyContext object.
+public interface INotificationContextBuilder
+{
+    // Sets the notification sender.
+    NotificationContextBuilder SetSender(ISend sender);
+
+    // Sets the notification logger.
+    NotificationContextBuilder SetLogger(ILog logger);
+
+    // Sets the optional notification saver.
+    NotificationContextBuilder SetSaver(ISave saver);
+
+    // Builds and returns the final NotifyContext object.
+    public NotifyContext Build();
+}
+
+
+// Concrete Builder: Responsible for constructing NotifyContext.
+public class NotificationContextBuilder : INotificationContextBuilder {
+
+    // Temporary storage for the components during the building process.
+    private ISend _sender = null;
+    private ILog _logger = null;
+    private ISave _saver = null;
+
+    // Stores the sender and returns the current Builder object.
+    // Returning 'this' enables method chaining.
+    public NotificationContextBuilder SetSender(ISend sender) {
+        _sender = sender;
+        return this;
+    }
+
+    // Stores the logger and returns the current Builder object.
+    public NotificationContextBuilder SetLogger(ILog logger) {
+        _logger = logger;
+        return this;
+    }
+
+    // Stores the saver and returns the current Builder object.
+    // The saver can be null for unsupported notification types.
+    public NotificationContextBuilder SetSaver(ISave saver) {
+        _saver = saver;
+        return this;
+    }
+
+    // Creates the final NotifyContext using the configured components.
+    public NotifyContext Build() {
+        return new NotifyContext(_sender, _logger, _saver);
+    }
+}
+
+
+// Factory Method-style Creator
+// Defines a common contract for creating notification contexts.
+public interface INotificationContextCreator {
+    public NotifyContext Create();
+}
+
+
+// Concrete Creator: Creates an Email notification context.
+public class EmailNotificationContextCreator : INotificationContextCreator {
+    
+    public NotifyContext Create() {
+
+        // Selecting the Email factory to create Email-related components.
+        INotificationFactory factory = new EmailFactory();
+
+        // Using the Builder to assemble the Email notification context.
+        // Each factory method creates the required Email component.
+        // Build() combines all components into a NotifyContext object.
+        NotifyContext notificationContext = new NotificationContextBuilder().
+            SetSender(factory.CreateSender()).
+            SetLogger(factory.CreateLogger()).
+            SetSaver(factory.CreateSaver()).
+            Build();
+
+        // Returning the fully constructed Email notification context.
+        return notificationContext;
+    }
+}
+
+
+// Concrete Creator: Creates an SMS notification context.
+public class SMSNotificationContextCreator : INotificationContextCreator {
+    public NotifyContext Create() {
+
+        // Selecting the SMS factory.
+        INotificationFactory factory = new SMSFactory();
+
+        // Creating and configuring the SMS notification context using Builder.
+        INotificationContextBuilder notificationContextBuilder  = new NotificationContextBuilder().
+            SetSender(factory.CreateSender()).
+            SetLogger(factory.CreateLogger()).
+            SetSaver(factory.CreateSaver());
+
+        // Building and returning the SMS notification context.
+        return notificationContextBuilder.Build();
+    }
+}
+
+
+// Concrete Creator: Creates a Push notification context.
+public class PushNotificationContextCreator : INotificationContextCreator {
+    public NotifyContext Create() {
+
+        // Selecting the Push factory.
+        INotificationFactory factory = new PushFactory();
+
+        // Creating the Push sender and logger.
+        // CreateSaver() returns null because Push does not support saving.
+        INotificationContextBuilder notificationContextBuilder  = new NotificationContextBuilder().
+            SetSender(factory.CreateSender()).
+            SetLogger(factory.CreateLogger()).
+            SetSaver(factory.CreateSaver());
+
+        // Building and returning the Push notification context.
+        return notificationContextBuilder.Build();
+    }
+}
+
+
+// Concrete Creator: Creates a WhatsApp notification context.
+public class WhatsappNotificationContextCreator : INotificationContextCreator {
+    public NotifyContext Create() {
+
+        // Selecting the WhatsApp factory.
+        INotificationFactory factory = new WhatsappFactory();
+
+        // Creating the WhatsApp sender and logger.
+        // The saver will be null because WhatsApp does not support saving.
+        INotificationContextBuilder notificationContextBuilder  = new NotificationContextBuilder().
+            SetSender(factory.CreateSender()).
+            SetLogger(factory.CreateLogger()).
+            SetSaver(factory.CreateSaver());
+
+        // Building and returning the WhatsApp notification context.
+        return notificationContextBuilder.Build();
+    }
+}
+
+
+// Client Code
+class Program {
+    public static void Main () {
+
+        // Creating the Email context creator through its interface.
+        INotificationContextCreator emailCreator = new EmailNotificationContextCreator();
+
+        // Creating the complete Email notification context.
+        NotifyContext emailContext = emailCreator.Create();
+
+
+        // Creating the SMS context creator.
+        INotificationContextCreator smsCreator = new SMSNotificationContextCreator();
+
+        // Creating the complete SMS notification context.
+        NotifyContext smsContext = smsCreator.Create();
+
+
+        // Creating the Push context creator.
+        INotificationContextCreator pushCreator = new PushNotificationContextCreator();
+
+        // Creating the complete Push notification context.
+        NotifyContext pushContext = pushCreator.Create();
+
+
+        // Creating the WhatsApp context creator.
+        INotificationContextCreator whatsappCreator = new WhatsappNotificationContextCreator();
+
+        // Creating the complete WhatsApp notification context.
+        NotifyContext whatsappContext = whatsappCreator.Create();
+
+
+        // Executing the notification workflows.
+        // Each context uses its own sender, logger, and optional saver.
+        emailContext.Process();
+        smsContext.Process();
+        pushContext.Process();
+        whatsappContext.Process();
     }
 }
