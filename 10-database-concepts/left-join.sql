@@ -20,7 +20,7 @@ dept_id      dept_name
 
 Problem:
 ----------------------------------------------------
-Fetch all employees along with their department names.
+Get all employees and their department names.
 
 If an employee does not belong to any existing
 department, the department name should be NULL.
@@ -38,7 +38,7 @@ emp_id       name       dept_name
 ====================================================
 */
 
--- Write your SQL query below:
+-- SQL query below:
 
 SELECT
     e.emp_id,
