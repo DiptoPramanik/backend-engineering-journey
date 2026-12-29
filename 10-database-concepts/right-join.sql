@@ -33,7 +33,7 @@ emp_id       name       dept_name
 1            Alice      HR 
 4            Dipto      HR
 2            Bob        IT
-Null           Null     Marketing
+Null         Null     Marketing
 
 
 
